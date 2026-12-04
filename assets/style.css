@@ -3358,6 +3358,11 @@ img.ab-photo {
     justify-content: center;
     align-items: center;
   }
+
+  img.atty-img {
+    object-position: center 25%;
+    height: 415px;
+  }
 }
 
 @media (max-width:640px) {
