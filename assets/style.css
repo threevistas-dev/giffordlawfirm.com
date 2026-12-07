@@ -3023,6 +3023,50 @@ img.ab-photo {
   background-image: url('../images/attorney-headshot.jpg')
 }
 
+/* ===== Formspree states ===== */
+[data-fs-success],
+[data-fs-error=""] {
+  display: none
+}
+
+[data-fs-success][data-fs-active] {
+  display: block;
+  background: #e8f5ec;
+  color: #1f5c39;
+  border: 1px solid #b9e0c7;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 1rem;
+  font-weight: 600
+}
+
+[data-fs-error=""][data-fs-active] {
+  display: block;
+  background: #fdecec;
+  color: #b3261e;
+  border: 1px solid #f5c2c0;
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 1rem;
+  font-weight: 600
+}
+
+[data-fs-error]:not([data-fs-error=""]) {
+  display: none;
+  color: #b3261e;
+  font-size: .8rem;
+  margin-top: .3rem
+}
+
+[data-fs-error]:not([data-fs-error=""])[data-fs-active] {
+  display: block
+}
+
+[data-fs-submit-btn][disabled] {
+  opacity: .65;
+  cursor: wait
+}
+
 /* ===== Responsive & Media Queries ===== */
 
 @media (max-width:1200px) and (min-width:1025px) {

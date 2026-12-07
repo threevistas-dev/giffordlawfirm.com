@@ -1,0 +1,126 @@
+// Sticky header shadow
+const hdr = document.getElementById('hdr');
+if (hdr) addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 20));
+
+// Mega menus: hover intent (desktop), click/keyboard, accordion (mobile)
+const menu = document.getElementById('menu');
+const burger = document.getElementById('burger');
+if (menu) {
+  const dds = [...menu.querySelectorAll('.has-dd')];
+  const desk = () => innerWidth > 1024;
+  function closeAll(except) {
+    dds.forEach(d => {
+      if (d !== except) {
+        d.classList.remove('open');
+        d.firstElementChild.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+  dds.forEach(li => {
+    let t;
+    const trig = li.firstElementChild;
+    li.addEventListener('mouseenter', () => {
+      if (!desk()) return;
+      clearTimeout(t);
+      t = setTimeout(() => {
+        closeAll(li);
+        li.classList.add('open');
+        trig.setAttribute('aria-expanded', 'true');
+      }, 90);
+    });
+    li.addEventListener('mouseleave', () => {
+      if (!desk()) return;
+      clearTimeout(t);
+      t = setTimeout(() => {
+        li.classList.remove('open');
+        trig.setAttribute('aria-expanded', 'false');
+      }, 180);
+    });
+    li.addEventListener('focusin', () => {
+      if (desk()) {
+        closeAll(li);
+        li.classList.add('open');
+        trig.setAttribute('aria-expanded', 'true');
+      }
+    });
+    trig.addEventListener('click', e => {
+      e.preventDefault();
+      if (desk()) {
+        const o = !li.classList.contains('open');
+        closeAll();
+        li.classList.toggle('open', o);
+        trig.setAttribute('aria-expanded', o);
+      } else {
+        li.classList.toggle('expanded');
+      }
+    });
+  });
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) closeAll(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeAll();
+      menu.classList.remove('open');
+    }
+  });
+  if (burger) burger.onclick = () => menu.classList.toggle('open');
+  menu.querySelectorAll('.mega a, .menu > li:not(.has-dd) > a').forEach(a =>
+    a.addEventListener('click', () => {
+      menu.classList.remove('open');
+      closeAll();
+    })
+  );
+}
+
+// Custom computer-mouse cursor (desktop / fine pointers only)
+(function () {
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  const c = document.getElementById('mcur'), rip = document.getElementById('mrip');
+  if (!c || !rip) return;
+  document.documentElement.classList.add('has-mcur');
+  let x = -100, y = -100, raf = 0;
+  const paint = () => { raf = 0; c.style.transform = `translate(${x - 9}px,${y}px)`; };
+  addEventListener('mousemove', e => {
+    x = e.clientX; y = e.clientY;
+    const t = e.target;
+    const typing = t.closest && t.closest('input:not([type=radio]):not([type=checkbox]),textarea,iframe');
+    c.classList.toggle('on', !typing);
+    c.classList.toggle('link', !!(t.closest && t.closest('a,button,label,[role=button],.aw,.dots i')));
+    if (!raf) raf = requestAnimationFrame(paint);
+  }, { passive: true });
+  addEventListener('mousedown', e => {
+    if (e.button !== 0) return;
+    c.classList.add('down');
+    rip.classList.remove('go');
+    void rip.offsetWidth;
+    rip.classList.add('go');
+  });
+  addEventListener('mouseup', () => c.classList.remove('down'));
+  document.addEventListener('mouseleave', () => c.classList.remove('on'));
+  addEventListener('blur', () => c.classList.remove('on', 'down'));
+})();
+
+// Chat widget
+const cb = document.getElementById('chatbox');
+if (cb) {
+  const chatBtn = document.getElementById('chatBtn');
+  const chatClose = document.getElementById('chatClose');
+  const chatForm = document.getElementById('chatForm');
+  if (chatBtn) chatBtn.onclick = () => cb.classList.toggle('open');
+  if (chatClose) chatClose.onclick = () => cb.classList.remove('open');
+  if (chatForm) chatForm.onclick = () => cb.classList.remove('open');
+}
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+if (revealEls.length) {
+  const io = new IntersectionObserver(
+    es => es.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    }),
+    { threshold: .12 }
+  );
+  revealEls.forEach(el => io.observe(el));
+}
