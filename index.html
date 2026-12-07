@@ -164,11 +164,11 @@
         <div id="formArea">
           <div class="progress-label"><span id="stepLbl">Step 1 of 3</span><span id="pctLbl">33%</span></div>
           <div class="progress"><i id="bar"></i></div>
-          <div data-fs-success>Thanks for your submission! We've received your information. A member of our team will contact you shortly.</div>
-          <div data-fs-error>Oops! There was a problem submitting your form.</div>
+
           <form id="caseForm" novalidate>
             <div class="step active" data-step="1">
-              <div class="field"><label for="cfName">Full Name</label><input id="cfName" name="name" required placeholder="Jane Doe" data-fs-field>
+              <div class="field"><label for="cfName">Full Name</label><input id="cfName" name="name" required
+                  placeholder="Jane Doe" data-fs-field>
                 <div class="err">Please enter your name.</div>
                 <span data-fs-error="name"></span>
               </div>
@@ -177,8 +177,8 @@
                 <div class="err">Please enter a valid phone number.</div>
                 <span data-fs-error="phone"></span>
               </div>
-              <div class="field"><label for="cfEmail">Email</label><input id="cfEmail" name="email" type="email" required
-                  placeholder="you@email.com" data-fs-field>
+              <div class="field"><label for="cfEmail">Email</label><input id="cfEmail" name="email" type="email"
+                  required placeholder="you@email.com" data-fs-field>
                 <div class="err">Please enter a valid email.</div>
                 <span data-fs-error="email"></span>
               </div>
@@ -186,8 +186,10 @@
             <div class="step" data-step="2">
               <div class="field"><label>Type of injury</label>
                 <div class="chips">
-                  <label><input type="radio" name="injury" value="Back/Neck" checked data-fs-field><span>Back / Neck</span></label>
-                  <label><input type="radio" name="injury" value="Catastrophic" data-fs-field><span>Catastrophic</span></label>
+                  <label><input type="radio" name="injury" value="Back/Neck" checked data-fs-field><span>Back /
+                      Neck</span></label>
+                  <label><input type="radio" name="injury" value="Catastrophic"
+                      data-fs-field><span>Catastrophic</span></label>
                   <label><input type="radio" name="injury" value="Crush" data-fs-field><span>Crush Injury</span></label>
                   <label><input type="radio" name="injury" value="Other" data-fs-field><span>Other</span></label>
                 </div>
@@ -212,8 +214,8 @@
               </div>
             </div>
             <div class="step" data-step="3">
-              <div class="field"><label for="cfDesc">Briefly describe what happened</label><textarea id="cfDesc" name="desc" required
-                  placeholder="I was injured at work when..." data-fs-field></textarea>
+              <div class="field"><label for="cfDesc">Briefly describe what happened</label><textarea id="cfDesc"
+                  name="desc" required placeholder="I was injured at work when..." data-fs-field></textarea>
                 <div class="err">A short description helps us review your case.</div>
                 <span data-fs-error="desc"></span>
               </div>
@@ -223,9 +225,13 @@
             <div class="form-nav">
               <button type="button" class="btn btn-outline" id="prevBtn" style="display:none">Back</button>
               <button type="button" class="btn btn-gold" id="nextBtn">Next →</button>
-              <button type="submit" class="btn btn-gold" id="submitBtn" data-fs-submit-btn style="display:none">Send</button>
+              <button type="submit" class="btn btn-gold" id="submitBtn" data-fs-submit-btn
+                style="display:none">Send</button>
             </div>
           </form>
+          <div data-fs-success>Thanks for your submission! We've received your information. A member of our team will
+            contact you shortly.</div>
+          <div data-fs-error>Oops! There was a problem submitting your form.</div>
         </div>
       </div>
     </div>
