@@ -44,15 +44,17 @@ if (menu) {
       }
     });
     trig.addEventListener('click', e => {
-      e.preventDefault();
       if (desk()) {
-        const o = !li.classList.contains('open');
         closeAll();
-        li.classList.toggle('open', o);
-        trig.setAttribute('aria-expanded', o);
-      } else {
-        li.classList.toggle('expanded');
+        return;
       }
+      if (e.target.closest('.caret') || !li.classList.contains('expanded')) {
+        e.preventDefault();
+        li.classList.toggle('expanded');
+        return;
+      }
+      menu.classList.remove('open');
+      closeAll();
     });
   });
   document.addEventListener('click', e => { if (!menu.contains(e.target)) closeAll(); });
