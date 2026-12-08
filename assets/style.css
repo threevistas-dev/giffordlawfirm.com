@@ -3135,6 +3135,10 @@ img.ab-photo {
 }
 
 @media (max-width:1024px) {
+  section {
+    padding: 50px 0;
+  }
+
   .mobile-only {
     display: block
   }
