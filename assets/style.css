@@ -3057,6 +3057,72 @@ img.ab-photo {
 }
 
 /* ===== Responsive & Media Queries ===== */
+@media (max-width: 1199px) {
+
+  .menu,
+  .phone-big {
+    display: none;
+  }
+
+  .burger {
+    display: block;
+  }
+
+  .menu.open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    padding: 1rem 4%;
+    box-shadow: var(--shadow);
+    max-height: 80vh;
+    overflow: auto;
+  }
+
+  .menu.open .dd {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border: 0;
+    padding: 0 0 0 1rem;
+    display: none;
+  }
+
+  .menu.open .has-dd.expanded .dd {
+    display: block;
+  }
+
+  .menu.open .mega {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border: 0;
+    width: auto;
+    display: none;
+    border-radius: 0;
+    padding: 0;
+  }
+
+  .menu.open .has-dd.expanded .mega {
+    display: block;
+  }
+
+  .menu.open .has-dd.expanded .caret {
+    transform: rotate(180deg);
+  }
+
+  .disclaimer {
+    max-width: 100%;
+  }
+}
 
 @media (max-width:1200px) and (min-width:1025px) {
   .m-thumbs {
@@ -3189,65 +3255,7 @@ img.ab-photo {
     top: 40px
   }
 
-  .menu,
-  .phone-big {
-    display: none
-  }
 
-  .burger {
-    display: block
-  }
-
-  .menu.open {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: #fff;
-    padding: 1rem 4%;
-    box-shadow: var(--shadow);
-    max-height: 80vh;
-    overflow: auto
-  }
-
-  .menu.open .dd {
-    position: static;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    box-shadow: none;
-    border: 0;
-    padding: 0 0 0 1rem;
-    display: none
-  }
-
-  .menu.open .has-dd.expanded .dd {
-    display: block
-  }
-
-  .menu.open .mega {
-    position: static;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    box-shadow: none;
-    border: 0;
-    width: auto;
-    display: none;
-    border-radius: 0;
-    padding: 0
-  }
-
-  .menu.open .has-dd.expanded .mega {
-    display: block
-  }
-
-  .menu.open .has-dd.expanded .caret {
-    transform: rotate(180deg)
-  }
 
   .mega-inner,
   .mega-claims .mega-inner {

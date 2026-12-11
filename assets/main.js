@@ -7,7 +7,7 @@ const menu = document.getElementById('menu');
 const burger = document.getElementById('burger');
 if (menu) {
   const dds = [...menu.querySelectorAll('.has-dd')];
-  const desk = () => innerWidth > 1024;
+  const desk = () => innerWidth > 1199;
   function closeAll(except) {
     dds.forEach(d => {
       if (d !== except) {
