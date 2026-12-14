@@ -258,6 +258,24 @@ header.scrolled {
   background: var(--bg)
 }
 
+.menu>li>a.active,
+.menu>li.active>a {
+  color: var(--gold-text)
+}
+
+.mega .ml.active {
+  background: var(--bg);
+  border-left-color: var(--gold)
+}
+
+.mega .ml.active b {
+  color: var(--gold-text)
+}
+
+.topbar .links a.active {
+  color: var(--gold-2)
+}
+
 .has-dd>a::after {
   content: "";
   display: inline-block;

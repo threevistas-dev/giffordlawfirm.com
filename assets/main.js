@@ -71,6 +71,58 @@ if (menu) {
       closeAll();
     })
   );
+
+  // Active navigation state (top-level item + submenu item + parent)
+  const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const topItems = [...menu.children].filter(el => el.tagName === 'LI');
+  let matchedTop = false;
+
+  topItems.forEach(li => {
+    const a = li.firstElementChild;
+    const href = (a && a.getAttribute('href') || '').toLowerCase();
+    if (!href || href.includes('#')) return;
+    if (href === page) {
+      a.classList.add('active');
+      li.classList.add('active');
+      matchedTop = true;
+    }
+  });
+
+  if (!matchedTop) {
+    let matchedSub = false;
+    topItems.forEach(li => {
+      li.querySelectorAll('.mega a[href]').forEach(sub => {
+        const href = (sub.getAttribute('href') || '').toLowerCase();
+        if (!href || href.includes('#')) return;
+        if (href === page) {
+          sub.classList.add('active');
+          li.classList.add('active');
+          if (li.firstElementChild) li.firstElementChild.classList.add('active');
+          matchedSub = true;
+        }
+      });
+    });
+
+    if (!matchedSub && (page === 'workers-compensation.html' || page === 'practice-areas.html' || page.startsWith('practice-'))) {
+      const claimsLi = topItems[1];
+      if (claimsLi) {
+        claimsLi.classList.add('active');
+        if (claimsLi.firstElementChild) claimsLi.firstElementChild.classList.add('active');
+      }
+    }
+  }
+}
+
+// Active state for topbar links (Blog / Areas Served)
+const topLinks = document.querySelectorAll('.topbar .links a[href]');
+if (topLinks.length) {
+  const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  topLinks.forEach(a => {
+    const href = (a.getAttribute('href') || '').toLowerCase();
+    if (href === page || (href === 'blog.html' && page.startsWith('blog-')) || (href === 'locations.html' && page.startsWith('location-'))) {
+      a.classList.add('active');
+    }
+  });
 }
 
 // Custom computer-mouse cursor (desktop / fine pointers only)
